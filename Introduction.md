@@ -1,0 +1,1 @@
+This library aims to simplify access to the official C# mongodb driver as well as provide some additional useful features on top of it. You get all the power of the official driver and then some.
