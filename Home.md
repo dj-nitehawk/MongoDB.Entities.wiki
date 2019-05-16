@@ -6,7 +6,7 @@ The goal of this library is to simplify access to mongodb by wrapping up the off
 - Model your entities in either **Document/NoSQL** stye or **Relational/SQL** style or a mix of both.
 - Built-in automatic support for `One-To-One`, `One-To-Many` and `Many-To-Many` relationships.
 - Data can be queried using either LINQ or lambda expressions.
-- Programatically define text or normal indexes.
+- Programatically define indexes.
 - Full text search with text indexes.
 - Supports both `ASP.Net Core` and `.Net Core` applications.
 
