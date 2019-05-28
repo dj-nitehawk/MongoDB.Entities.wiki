@@ -5,7 +5,8 @@ This library simplifies access to mongodb by abstracting away the C# mongodb dri
 - Everything is type safe. No magic strings needed.
 - Model your entities in either **Document/NoSQL** stye or **Relational/SQL** style or a mix of both.
 - Built-in automatic support for `One-To-One`, `One-To-Many` and `Many-To-Many` relationships.
-- Data can be queried using either LINQ or lambda expressions.
+- Data can be queried using either LINQ, lambda expressions or filters.
+- Sorting, paging and projecting is convenient.
 - Programatically define indexes.
 - Full text search with text indexes.
 - Supports `decimal` type without attributes.
