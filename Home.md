@@ -11,7 +11,7 @@ This library simplifies access to mongodb by abstracting away the C# mongodb dri
 - Full text search with text indexes.
 - Multi-document transaction support.
 - Easy bulk operations.
-- Update with aggregation pipeline stages.
+- Update with aggregation pipeline stages & array filters.
 - Start a GeoNear aggregation pipeline.
 - Multiple database support.
 - Project types supported: .Net Standard 2 | .Net Core | ASP.Net Core
