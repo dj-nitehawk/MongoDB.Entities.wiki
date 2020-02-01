@@ -17,3 +17,5 @@ This library simplifies access to mongodb by abstracting away the C# mongodb dri
 - Project types supported: .Net Standard 2.0 (.Net Core 2.0 or higher & .Net Framework 4.6.1 or higher)
 
 Check the **wiki pages** on the right in order to get started...
+
+### [Get Started >>](https://github.com/dj-nitehawk/MongoDB.Entities/wiki/01.-Getting-Started)
