@@ -4,7 +4,7 @@ there's a special `Date` type that you can use to store date/time values in mong
 - can query using ticks
 - can extend it by inheriting
 - implicitly assignable to and from _System.DateTime_
-##### Example:
+#### Examples:
 ```csharp
 // define the entity
     public class Book : Entity
