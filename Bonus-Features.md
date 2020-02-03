@@ -45,7 +45,7 @@ there's a special `Date` type that you can use to store date/time values in mong
 ```
 
 ### The 'Prop' Class
-this static class has several handy methods for getting string property paths from lambda expressions. which can help to eliminate all magic strings from your code during advanced scenarios.
+this static class has several handy methods for getting string property paths from lambda expressions. which can help to eliminate magic strings from your code during advanced scenarios.
 
 #### Prop.Dotted()
 returns the full dotted path for a given expression.
