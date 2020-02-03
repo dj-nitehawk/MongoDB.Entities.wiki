@@ -90,6 +90,7 @@ returns a path without any filtered positional identifier prepended to it.
 #### Prop.Elements(index, expression)
 returns a path with the filtered positional identifier prepended to the property path.
 > (0, x => x.Rating) > a.Rating
+
 > (1, x => x.Rating) > b.Rating
 
 index positions start from [0] which is converted to $[a] and so on.
