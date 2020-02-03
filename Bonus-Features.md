@@ -6,7 +6,30 @@ there's a special `Date` type that you can use to store date/time values in mong
 - implicitly assignable to and from _System.DateTime_
 ##### Example:
 ```csharp
+// define the entity
+    public class Book : Entity
+    {
+        public string Title { get; set; }
+        public Date PublishedOn { get; set; }
+    }
 
+// save the entity
+    new Book
+    {
+        Title = "The Power Of Now",
+        PublishedOn = DateTime.UtcNow
+    }
+    .Save();
+
+// query with ticks
+    var result = DB.Find<Book>()
+                   .Match(b => b.PublishedOn.Ticks < DateTime.UtcNow.Ticks)
+                   .Execute();
+
+// query with DateTime
+    var result = DB.Find<Book>()
+                   .Match(b => b.PublishedOn.DateTime < DateTime.UtcNow)
+                   .Execute();
 ```
 
 ***
