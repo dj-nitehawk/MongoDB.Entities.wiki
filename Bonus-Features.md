@@ -93,7 +93,7 @@ returns a path with the filtered positional identifier prepended to the property
 
 > (1, x => x.Rating) > b.Rating
 
-index positions start from [0] which is converted to $[a] and so on.
+index positions start from '0' which is converted to 'a' and so on.
 ```csharp
     var res = Prop.Elements<Book>(0, x => x.Rating);
 ```
