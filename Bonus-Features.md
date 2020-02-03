@@ -9,14 +9,14 @@ there's a special `Date` type that you can use to store date/time values in mong
 // define the entity
     public class Book : Entity
     {
-        public string Title { get; set; }
+        ...
         public Date PublishedOn { get; set; }
     }
 
 // save the entity
     new Book
     {
-        Title = "The Power Of Now",
+        ...
         PublishedOn = DateTime.UtcNow
     }
     .Save();
