@@ -3,8 +3,11 @@ there's a special `Date` type that you can use to store date/time values in mong
 - preserves date/time precision
 - can query using ticks
 - can extend it by inheriting
-- implicitly convertible to and from _System.DateTime_
+- implicitly assignable to and from _System.DateTime_
+##### Example:
+```csharp
 
+```
 
 ***
 page under construction...
