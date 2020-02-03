@@ -22,14 +22,28 @@ there's a special `Date` type that you can use to store date/time values in mong
     .Save();
 
 // query with ticks
-    var result = DB.Find<Book>()
-                   .Match(b => b.PublishedOn.Ticks < DateTime.UtcNow.Ticks)
-                   .Execute();
+    var book = DB.Find<Book>()
+                 .Match(b => b.PublishedOn.Ticks < DateTime.UtcNow.Ticks)
+                 .Execute()
+                 .FirstOrDefault();;
 
 // query with DateTime
-    var result = DB.Find<Book>()
-                   .Match(b => b.PublishedOn.DateTime < DateTime.UtcNow)
-                   .Execute();
+    var book = DB.Find<Book>()
+                 .Match(b => b.PublishedOn.DateTime < DateTime.UtcNow)
+                 .Execute()
+                 .FirstOrDefault();;
+
+// assign to 'DateTime' from 'Date'
+    DateTime dt = book.PublishedOn;
+
+// assign from 'DateTime' to 'Date'
+    Date date = dt;
+
+// set/change value with 'Ticks'
+    date.Ticks = DateTime.UtcNow.Ticks;
+
+// set/change value with 'DateTime'
+    date.DateTime = DateTime.UtcNow;
 ```
 
 ***
