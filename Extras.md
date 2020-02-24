@@ -98,3 +98,5 @@ index positions start from '0' which is converted to 'a' and so on.
     var res = Prop.Elements<Book>(0, x => x.Rating);
 ```
 
+### The 'Template' Class
+documentation work in progress...
