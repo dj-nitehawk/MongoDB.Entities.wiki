@@ -54,18 +54,6 @@ returns the full dotted path for a given expression.
     var path = Prop.Dotted<Book>(b => b.Authors[0].Books[0].Title);
 ```
 
-#### Prop.PosFiltered()
-returns a path with filtered positional identifiers $[x] for a given expression.
-> Authors[0].Name > Authors.$[a].Name
-
-> Authors[1].Age > Authors.$[b].Age
-
-> Authors[2].Books[3].Title > Authors.$[c].Books.$[d].Title
-
-index positions start from [0] which is converted to $[a] and so on.
-```csharp
-    var path = Prop.PosFiltered<Book>(b => b.Authors[2].Books[3].Title);
-```
 #### Prop.PosAll()
 returns a path with the all positional operator $[] for a given expression.
 > Authors[0].Name > Authors.$[].Name
@@ -78,6 +66,19 @@ returns a path with the first positional operator $ for a given expression.
 > Authors[0].Name > Authors.$.Name
 ```csharp
     var path = Prop.PosFirst<Book>(b => b.Authors[0].Name);
+```
+
+#### Prop.PosFiltered()
+returns a path with filtered positional identifiers $[x] for a given expression.
+> Authors[0].Name > Authors.$[a].Name
+
+> Authors[1].Age > Authors.$[b].Age
+
+> Authors[2].Books[3].Title > Authors.$[c].Books.$[d].Title
+
+index positions start from [0] which is converted to $[a] and so on.
+```csharp
+    var path = Prop.PosFiltered<Book>(b => b.Authors[2].Books[3].Title);
 ```
 
 #### Prop.Elements()
