@@ -47,11 +47,11 @@ there's a special `Date` type you can use to store date/time values in mongodb i
 ### The 'Prop' Class
 this static class has several handy methods for getting string property paths from lambda expressions. which can help to eliminate magic strings from your code during advanced scenarios.
 
-#### Prop.Dotted()
-returns the full dotted path for a given expression.
+#### Prop.Path()
+returns the full dotted path for a given member expression.
 > Authors[0].Books[0].Title > Authors.Books.Title
 ```csharp
-    var path = Prop.Dotted<Book>(b => b.Authors[0].Books[0].Title);
+    var path = Prop.Path<Book>(b => b.Authors[0].Books[0].Title);
 ```
 
 #### Prop.PosAll()
