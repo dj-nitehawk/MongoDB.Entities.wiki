@@ -98,3 +98,29 @@ returns a path without any filtered positional identifier prepended to it.
 ```csharp
     var path = Prop.Elements<Book>(b => b.Tags);
 ```
+
+### Sequential Number Generation
+we can get mongodb to return a sequentially incrementing number everytime the method `.NextSequentialNumber()` on an Entity is called. it can be useful when you need to generate custom IDs like in the example below:
+
+```csharp
+    public class Person : Entity
+    {
+        public string CustomID { get; set; }
+    }
+```
+```csharp
+    var person = new Person();
+
+    var number = person.NextSequentialNumber();
+
+    person.CustomID = $"PID-{number:00000000}-X";
+
+    person.Save();
+```
+the value of `CustomID` would be `PID-0000001-X`. the next Person entities you create/save would have `PID-0000002-X`, `PID-0000003-X`, `PID-0000004-X` and so on.
+
+things to keep in mind is that there will be a separate sequence of numbers for each Entity type. 
+
+calling this method issues a db call in order to increment the counter in the database and retrieve the number. 
+
+concurrent access won't result in duplicate numbers being generated but it would cause write locking and performance could suffer.
