@@ -119,7 +119,7 @@ we can get mongodb to return a sequentially incrementing number everytime the me
 ```
 the value of `CustomID` would be `PID-0000001-X`. the next Person entities you create/save would have `PID-0000002-X`, `PID-0000003-X`, `PID-0000004-X` and so on.
 
-keep in mind is that there will be a separate sequence of numbers for each Entity type. 
+keep in mind that there will be a separate sequence of numbers for each Entity type. 
 
 calling this method issues a single db call in order to increment a counter document in the database and retrieve the number. 
 
