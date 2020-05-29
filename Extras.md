@@ -126,6 +126,12 @@ if you don't have an instance of an Entity you can simply call the static method
     var number = DB.NextSequentialNumber<Person>();
 ```
 
+#### Generation For Any Sequence Name
+there's also an overload for generating sequential numbers for any given sequence name like so:
+```csharp
+    var number = DB.NextSequentialNumber("SequenceName");
+```
+
 #### Considerations
 keep in mind that there will be a separate sequence of numbers for each Entity type. 
 
@@ -135,4 +141,4 @@ concurrent access won't result in duplicate numbers being generated but it would
 
 multi db support and async methods with task cancellation support are also available.
 
-there is no transaction support in order to predict number generation unpredictability. however, you can call this method from within a transaction without any trouble.
+there is no transaction support in order to avoid number generation unpredictability. however, you can call this method from within a transaction without any trouble.
