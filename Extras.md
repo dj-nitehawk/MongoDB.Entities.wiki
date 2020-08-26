@@ -20,16 +20,14 @@ there's a special `Date` type you can use to store date/time values in mongodb i
     .Save();
 
 // query with 'Ticks'
-    var book = DB.Find<Book>()
-                 .Match(b => b.PublishedOn.Ticks < DateTime.UtcNow.Ticks)
-                 .Execute()
-                 .FirstOrDefault();;
+    var book = await DB.Find<Book>()
+                       .Match(b => b.PublishedOn.Ticks < DateTime.UtcNow.Ticks)
+                       .ExecuteFirstAsync();
 
 // query with 'DateTime'
-    var book = DB.Find<Book>()
-                 .Match(b => b.PublishedOn.DateTime < DateTime.UtcNow)
-                 .Execute()
-                 .FirstOrDefault();;
+    var book = await DB.Find<Book>()
+                       .Match(b => b.PublishedOn.DateTime < DateTime.UtcNow)
+                       .ExecuteFirstAsync();
 
 // assign to 'DateTime' from 'Date'
     DateTime dt = book.PublishedOn;
@@ -111,7 +109,7 @@ we can get mongodb to return a sequentially incrementing number everytime the me
 ```csharp
     var person = new Person();
 
-    var number = person.NextSequentialNumber();
+    var number = await person.NextSequentialNumberAsync();
 
     person.CustomID = $"PID-{number:00000000}-X";
 
@@ -123,13 +121,13 @@ the value of `CustomID` would be `PID-0000001-X`. the next Person entities you c
 if you don't have an instance of an Entity you can simply call the static method on the `DB` class like so:
 
 ```csharp
-    var number = DB.NextSequentialNumber<Person>();
+    var number = await DB.NextSequentialNumberAsync<Person>();
 ```
 
 #### Generation For Any Sequence Name
 there's also an overload for generating sequential numbers for any given sequence name like so:
 ```csharp
-    var number = DB.NextSequentialNumber("SequenceName");
+    var number = await DB.NextSequentialNumberAsync("SequenceName");
 ```
 
 #### Considerations
