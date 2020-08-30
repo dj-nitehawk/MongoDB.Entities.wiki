@@ -52,6 +52,19 @@ returns the full dotted path for a given member expression.
     var path = Prop.Path<Book>(b => b.Authors[0].Books[0].Title);
 ```
 
+#### Prop.Property()
+returns the last property name for a given member expression.
+> Authors[0].Books[0].Title > Title
+```csharp
+    var propName = Prop.Property<Book>(b => b.Authors[0].Books[0].Title);
+```
+
+#### Prop.Collection()
+returns the collection/entity name for a given entity type.
+```csharp
+    var collectionName = Prop.Collection<Book>();
+```
+
 #### Prop.PosAll()
 returns a path with the all positional operator $[] for a given expression.
 > Authors[0].Name > Authors.$[].Name

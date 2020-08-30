@@ -1,9 +1,9 @@
 This library simplifies access to mongodb by abstracting away the C# mongodb driver and providing some additional features on top of it. The API is clean and intuitive resulting in less lines of code that is more readable/ human friendly than driver code.
 
 ### Advantages:
-- Async only API for scalable application development.
 - Don't have to deal with `ObjectIds`, `BsonDocuments` & magic strings unless you want to.
 - Built-in support for `One-To-One`, `One-To-Many` and `Many-To-Many` relationships.
+- Async only API for scalable application development.
 - Query data using LINQ, lambda expressions, filters and aggregation pipelines.
 - Sorting, paging and projecting is made convenient.
 - Simple data migration framework similar to EntityFramework.
